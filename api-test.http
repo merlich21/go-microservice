@@ -1,0 +1,38 @@
+### 1. Проверка работоспособности
+GET http://localhost:8080/health
+
+### 2. Создание пользователя
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{"name":"Ivan","email":"ivan@example.com"}
+
+### 3. Получение списка
+GET http://localhost:8080/api/users
+
+### 4. Получение пользователя по ID
+GET http://localhost:8080/api/users/1
+
+### 5. Обновление пользователя
+PUT http://localhost:8080/api/users/1
+Content-Type: application/json
+
+{"name":"Ivan Ivanov","email":"ivanov@example.com"}
+
+### 6. Удаление пользователя
+DELETE http://localhost:8080/api/users/1
+
+### 7. Проверка удалённого пользователя
+GET http://localhost:8080/api/users/1
+
+### 8. Неправильный email
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{"name":"Ivan","email":"invalid"}
+
+### 9. Аудит MinIO
+GET http://localhost:8080/api/integrations/audit
+
+### 10. Метрики
+GET http://localhost:8080/metrics
