@@ -41,17 +41,17 @@ go test -race ./...
 
 ## Нагрузочное тестирование
 
-Основной прогон (лимит в Compose по умолчанию равен 100000 запросов/с, burst — 200000):
+Основной прогон (лимит в Compose по умолчанию равен 1000000 запросов/с, burst — 100):
 
 ```bash
-wrk -t12 -c500 -d60s http://localhost:8080/api/users
+wrk -t2 -c20 -d30s http://localhost:8080/api/users
 ```
 
 Демонстрация срабатывания ограничителя на заданных 1000 запросах/с:
 
 ```bash
-RATE_LIMIT=1000 RATE_BURST=1000 docker compose up -d --force-recreate go-microservice
-wrk -t12 -c500 -d10s http://localhost:8080/api/users
+RATE_LIMIT=1000 RATE_BURST=100 docker compose up -d --force-recreate go-microservice
+wrk -t2 -c20 -d10s http://localhost:8080/api/users
 ```
 
 Во втором прогоне ответы `429` ожидаемы. `wrk` считает их неуспешными ответами. Вернуть основную конфигурацию:
@@ -88,5 +88,5 @@ curl http://localhost:8080/health
 Ожидаемый ответ:
 
 ```json
-{"status":"ok"}
+{ "status": "ok" }
 ```
